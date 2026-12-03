@@ -9,6 +9,7 @@
     
     <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/support-chat.css' %}">
     <link rel="shortcut icon" href="{% static 'images/favicon.svg' %}" type="image/x-icon">
     
     <!-- Swiper -->
@@ -21,6 +22,7 @@
     <script src="{% static 'js/modals.js' %}" defer></script>
     <script src="{% static 'js/cars.js' %}" defer></script>
     <script src="{% static 'js/auth.js' %}" defer></script>
+    <script src="{% static 'js/support-chat.js' %}" defer></script>
     {% if TELEGRAM_BOT_USERNAME %}
     <script async src="https://telegram.org/js/telegram-widget.js?22"
             data-telegram-login="{{ TELEGRAM_BOT_USERNAME }}"
@@ -137,6 +139,9 @@
                 <p class="footer__service">
                     Клиентская служба Aeterna<br>звонок по всей России бесплатный
                 </p>
+                <button type="button" class="footer__chat-btn" data-open-support-chat>
+                    Онлайн-чат поддержки
+                </button>
             </div>
             <div class="footer__social">
                 <a href="https://vk.com/kostranzes" target="_blank">
@@ -339,6 +344,8 @@
             </div>
         </div>
     </div>
+
+    {% include 'includes/support_chat.html' %}
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 </body>

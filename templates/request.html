@@ -8,8 +8,10 @@
     <title>Оставить заявку — Aeterna</title>
     <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/support-chat.css' %}">
     <link rel="shortcut icon" href="{% static 'images/favicon.svg' %}" type="image/x-icon">
     <!-- <script src="{% static 'js/request.js' %}" defer></script> -->
+    <script src="{% static 'js/support-chat.js' %}" defer></script>
 </head>
 <body>
     <main class="request">
@@ -51,5 +53,7 @@
             </div>
         </div>
     </main>
+
+    {% include 'includes/support_chat.html' %}
 </body>
 </html>

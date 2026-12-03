@@ -1,0 +1,12 @@
+{
+  "name": "aeterna-support-ws-server",
+  "version": "1.0.0",
+  "description": "WebSocket-сервер чата службы поддержки для Django-сайта Aeterna",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

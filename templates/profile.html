@@ -9,9 +9,11 @@
     
     <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/support-chat.css' %}">
     <link rel="shortcut icon" href="{% static 'images/favicon.svg' %}" type="image/x-icon">
     
     <script src="{% static 'js/profile.js' %}" defer></script>
+    <script src="{% static 'js/support-chat.js' %}" defer></script>
 </head>
 <body>
     <main class="profile">
@@ -68,5 +70,7 @@
             <a href="{% url 'logout' %}" class="profile__logout-btn">Выйти из аккаунта</a>
         </section>
     </main>
+
+    {% include 'includes/support_chat.html' %}
 </body>
 </html>

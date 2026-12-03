@@ -1,0 +1,89 @@
+{% load static %}
+
+<div
+    class="support-chat"
+    id="support-chat"
+    data-username="{% if user.is_authenticated %}{% if user.first_name %}{{ user.first_name }}{% if user.last_name %} {{ user.last_name }}{% endif %}{% else %}{{ user.username }}{% endif %}{% endif %}"
+>
+    <div
+        class="support-chat__window"
+        id="support-chat-window"
+        role="dialog"
+        aria-label="Чат службы поддержки Aeterna"
+    >
+        <div class="support-chat__header">
+            <div class="support-chat__header-info">
+                <h2 class="support-chat__title">СЛУЖБА ПОДДЕРЖКИ</h2>
+                <div class="support-chat__meta">
+                    <span class="support-chat__status-dot" aria-hidden="true"></span>
+                    <span id="support-chat-status-text">Подключение к серверу...</span>
+                </div>
+                <div class="support-chat__identity" id="support-chat-identity"></div>
+            </div>
+            <div class="support-chat__header-actions">
+                <button
+                    type="button"
+                    class="support-chat__icon-btn"
+                    id="support-chat-reconnect"
+                    title="Переподключиться"
+                    aria-label="Переподключиться к чату"
+                    hidden
+                >&#8635;</button>
+                <button
+                    type="button"
+                    class="support-chat__icon-btn"
+                    id="support-chat-close"
+                    title="Свернуть чат"
+                    aria-label="Свернуть чат"
+                >&times;</button>
+            </div>
+        </div>
+
+        <div class="support-chat__messages" id="support-chat-messages" aria-live="polite"></div>
+
+        <div class="support-chat__typing" id="support-chat-typing" aria-live="polite">
+            <span class="support-chat__typing-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+            <span id="support-chat-typing-text"></span>
+        </div>
+
+        <form class="support-chat__form" id="support-chat-form" autocomplete="off">
+            <input
+                type="text"
+                class="support-chat__input"
+                id="support-chat-input"
+                placeholder="Напишите сообщение..."
+                maxlength="1000"
+                disabled
+            >
+            <button
+                type="submit"
+                class="support-chat__send"
+                id="support-chat-send"
+                aria-label="Отправить сообщение"
+                disabled
+            >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <button
+        type="button"
+        class="support-chat__launcher"
+        id="support-chat-launcher"
+        aria-expanded="false"
+        aria-controls="support-chat-window"
+    >
+        <span class="support-chat__status-dot" aria-hidden="true"></span>
+        <svg class="support-chat__launcher-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="support-chat__launcher-text">Поддержка</span>
+        <span class="support-chat__badge" id="support-chat-badge" hidden>0</span>
+    </button>
+</div>
